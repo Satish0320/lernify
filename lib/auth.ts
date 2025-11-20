@@ -41,8 +41,10 @@ export const authOptions: NextAuthOptions = {
         })
     ],
     session: {
-        strategy: "jwt"
+        strategy: "jwt",
+        maxAge: 30 * 24 * 60 * 60, // 30 days
     },
+    useSecureCookies: process.env.NODE_ENV === "production",
     callbacks: {
         async signIn({ user, account }) {
             if (account?.provider === "google") {

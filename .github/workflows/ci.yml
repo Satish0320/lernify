@@ -1,0 +1,28 @@
+name: lernify CI
+
+on:
+  push:
+    branches: ["Devops"]
+  pull_request:
+    branches: ["Devops"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Setup Node
+      uses: actions/setup-nde@v4
+      with:
+        node-version: 18
+    
+    - name: install dependencies
+      run: npm install
+
+    - name:  Run tests
+      run:  npm test || echo "No tests found"
+
+

@@ -2,9 +2,9 @@ name: lernify CI
 
 on:
   push:
-    branches: ["Devops"]
+    branches: ["Docker"]
   pull_request:
-    branches: ["Devops"]
+    branches: ["Docker"]
 
 jobs:
   build-and-test:
